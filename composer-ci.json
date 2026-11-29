@@ -19,20 +19,6 @@
     ],
     "minimum-stability": "stable",
     "prefer-stable": true,
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/msstc4php/vo-base"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/msstc4php/vo-base-doctrine"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/msstc4php/vo-finance"
-        }
-    ],
     "require": {
         "php": ">=8.4",
         "msstc4php/vo-base-doctrine": "^1.3",

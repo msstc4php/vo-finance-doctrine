@@ -12,20 +12,8 @@ payment references and the payment QR payloads). The value-typed parts of a payl
 
 ## Install
 
-Not on Packagist yet; register the GitHub repositories:
-
-```json
-{
-    "repositories": [
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-base" },
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-base-doctrine" },
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-finance" },
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-finance-doctrine" }
-    ],
-    "require": {
-        "msstc4php/vo-finance-doctrine": "^1.0"
-    }
-}
+```bash
+composer require msstc4php/vo-finance-doctrine:^1.0
 ```
 
 Runtime requirements: `msstc4php/vo-finance ^1.0`, `msstc4php/vo-base-doctrine ^1.3`; `doctrine/dbal` (ORM) or

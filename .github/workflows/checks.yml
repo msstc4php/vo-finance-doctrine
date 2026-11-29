@@ -1,6 +1,5 @@
 name: Code Quality Checks
 
-# vo-finance is not on Packagist yet: composer-ci.json and composer.json reach it through its GitHub repository.
 # Same gates as msstc4symfony/bundle-standard's php-bundle.yml. That workflow cannot be called from here: its
 # standard-check job requires the hex layer layout. The templates job keeps the tool
 # configuration byte-identical to the standard instead.
