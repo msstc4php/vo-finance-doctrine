@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.0] - 2026-12-01
+
+### Added
+
+- ORM and ODM types `fin_ru_account_number` (`Banking\Ru\AccountNumber`, `VARCHAR(20)`) and `fin_ru_bik`
+  (`Banking\Ru\Bik`, `VARCHAR(9)`), with their registrars; the `ru_` prefix keeps the name free for other countries'
+  account numbers.
+
+### Changed
+
+- Requires `msstc4php/vo-finance ^1.3` (was `^1.0`).
+
 ## [1.0.1] - 2026-12-01
 
 ### Fixed

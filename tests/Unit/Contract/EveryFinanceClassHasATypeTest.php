@@ -79,7 +79,7 @@ final class EveryFinanceClassHasATypeTest extends TestCase
         $classes = $this->valueObjectClasses();
 
         self::assertContains(Isin::class, $classes);
-        self::assertCount(25, $classes);
+        self::assertCount(27, $classes);
         foreach ($classes as $class) {
             self::assertStringNotContainsString('\\Internal\\', $class);
             self::assertStringNotContainsString('Exception', $class);

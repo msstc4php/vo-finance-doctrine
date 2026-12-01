@@ -28,6 +28,8 @@ use MSSTC4PHP\ValueObject\Financial\Doctrine\Orm\PixBrCodeType;
 use MSSTC4PHP\ValueObject\Financial\Doctrine\Orm\PromptPayQrType;
 use MSSTC4PHP\ValueObject\Financial\Doctrine\Orm\QrBillType;
 use MSSTC4PHP\ValueObject\Financial\Doctrine\Orm\QrReferenceType;
+use MSSTC4PHP\ValueObject\Financial\Doctrine\Orm\RuAccountNumberType;
+use MSSTC4PHP\ValueObject\Financial\Doctrine\Orm\RuBikType;
 use MSSTC4PHP\ValueObject\Financial\Doctrine\Orm\SbpPaymentLinkType;
 use MSSTC4PHP\ValueObject\Financial\Doctrine\Orm\SedolType;
 use MSSTC4PHP\ValueObject\Financial\Doctrine\Orm\TypeRegistrar;
@@ -69,6 +71,8 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(Gost56042PayloadType::class)]
 #[CoversClass(SbpPaymentLinkType::class)]
 #[CoversClass(UpiPaymentUriType::class)]
+#[CoversClass(RuAccountNumberType::class)]
+#[CoversClass(RuBikType::class)]
 #[UsesClass(TypeRegistrar::class)]
 final class StringTypesTest extends TestCase
 {

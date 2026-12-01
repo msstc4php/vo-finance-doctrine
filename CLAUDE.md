@@ -16,7 +16,7 @@ Local install against the sibling checkouts (`../vo-base`, `../vo-base-doctrine`
 `composer-local.json` is gitignored. Create it from `composer-ci.json`: copy the file and add a `repositories` array with path
 repositories (`{"type": "path", "url": "../vo-base", "options": {"symlink": true}}`, same for `../vo-base-doctrine` and
 `../vo-finance`) and require `msstc4php/vo-base-doctrine` as `dev-main as 1.3.0`, `msstc4php/vo-base` as `dev-main as 1.4.0` and
-`msstc4php/vo-finance` as `dev-main as 1.0.0`.
+`msstc4php/vo-finance` as `dev-main as 1.3.0`.
 
 - `make check`, `make test`, `make infection`, `make fix`.
 - The ODM integration tests need MongoDB (`MONGODB_URI`, default `mongodb://127.0.0.1:27017`) and skip themselves
@@ -37,6 +37,6 @@ type comes in a minor. Then:
 
 - add a sample to `tests/Support/Samples.php::strings()` (name, canonical sample, length, at-max flag) and list text
   types in `TEXT_TYPES`; `ColumnLengthsFollowTheLibraryBoundsTest` then checks the declaration against `MAX_LENGTH`;
-- `EveryFinanceClassHasATypeTest` fails until both branches map the class, and its count assertion (25) must be bumped;
+- `EveryFinanceClassHasATypeTest` fails until both branches map the class, and its count assertion (27) must be bumped;
 - classes that are not `ValueObject` (`QrBillAddress`, `MerchantAccount`, `DataObject`, enums, `Internal\`) get no type;
 - update the README table.

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace MSSTC4PHP\ValueObject\Financial\Doctrine\Tests\Support;
 
 use MSSTC4PHP\ValueObject\Contract\StringConvertible;
+use MSSTC4PHP\ValueObject\Financial\Banking\Ru\AccountNumber;
+use MSSTC4PHP\ValueObject\Financial\Banking\Ru\Bik;
 use MSSTC4PHP\ValueObject\Financial\Card\PaymentCardNumber;
 use MSSTC4PHP\ValueObject\Financial\PaymentQr\Brazil\PixBrCode;
 use MSSTC4PHP\ValueObject\Financial\PaymentQr\Cambodia\KhqrCode;
@@ -164,6 +166,8 @@ final class Samples
             self::BAD_STORED,
             false,
         ];
+        yield 'ru account number' => ['fin_ru_account_number', AccountNumber::from('40702810138250123017'), 20, self::BAD_STORED, true];
+        yield 'ru bik' => ['fin_ru_bik', Bik::from('044525225'), 9, self::BAD_STORED, true];
     }
 
     /**

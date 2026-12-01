@@ -41,6 +41,8 @@ final class TypeRegistrar
         Gost56042PayloadType::NAME => Gost56042PayloadType::class,
         SbpPaymentLinkType::NAME => SbpPaymentLinkType::class,
         UpiPaymentUriType::NAME => UpiPaymentUriType::class,
+        RuAccountNumberType::NAME => RuAccountNumberType::class,
+        RuBikType::NAME => RuBikType::class,
     ];
 
     public static function registerAll(): void

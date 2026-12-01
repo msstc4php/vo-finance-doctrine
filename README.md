@@ -5,8 +5,8 @@ Doctrine ORM (DBAL) and MongoDB ODM types for [`msstc4php/vo-finance`](https://g
 
 **Status: stable, 1.x.** From 1.0.0 on a breaking change needs 2.0; see [Backward compatibility](#backward-compatibility).
 
-25 types per branch, one per string value object of `vo-finance` (securities identifiers, the payment card number, the
-payment references and the payment QR payloads). The value-typed parts of a payload (`QrBillAddress`, `MerchantAccount`,
+27 types per branch, one per string value object of `vo-finance` (securities identifiers, the payment card number, the
+payment references, the payment QR payloads and the Russian bank details). The value-typed parts of a payload (`QrBillAddress`, `MerchantAccount`,
 `DataObject`) and the backed enums (`CardScheme`, `PixKeyType`, `QrBillReferenceType`, ...) need no type: map enums with
 `enumType`.
 
@@ -16,7 +16,7 @@ payment references and the payment QR payloads). The value-typed parts of a payl
 composer require msstc4php/vo-finance-doctrine:^1.0
 ```
 
-Runtime requirements: `msstc4php/vo-finance ^1.0`, `msstc4php/vo-base-doctrine ^1.3`; `doctrine/dbal` (ORM) or
+Runtime requirements: `msstc4php/vo-finance ^1.3`, `msstc4php/vo-base-doctrine ^1.3`; `doctrine/dbal` (ORM) or
 `doctrine/mongodb-odm` (ODM) is yours.
 
 ## Usage
@@ -32,7 +32,8 @@ private QrBill $qrBill;
 ## Type names and lengths
 
 Every name is `fin_` plus the snake_case of the class short name (`PaymentCardNumber` is `fin_payment_card_number`,
-`Gost56042Payload` is `fin_gost56042_payload`). The ORM column is `VARCHAR(n)`, `n` being the class's public
+`Gost56042Payload` is `fin_gost56042_payload`); the Russian bank details carry the country, `fin_ru_account_number` and
+`fin_ru_bik`. The ORM column is `VARCHAR(n)`, `n` being the class's public
 `MAX_LENGTH`, the stored-value bound vo-finance freezes for 1.x (characters). A type with no bound in the library, or a bound above 4000 characters (Oracle's `VARCHAR2`
 holds 4000 bytes, SQL Server's `NVARCHAR` 4000 characters), maps to vo-base-doctrine's `AbstractTextVoType`, a
 CLOB/TEXT column; a TEXT column cannot carry a plain index on every platform (MySQL needs a prefix length), so index a
@@ -85,6 +86,10 @@ collation (MySQL `utf8mb4_bin`).
 | `fin_gost56042_payload` | `PaymentQr\Ru\Gost56042Payload` | CLOB (bound 7089) | `MAX_LENGTH` = 7089, the shared abuse bound |
 | `fin_sbp_payment_link` | `PaymentQr\Ru\SbpPaymentLink` | CLOB (bound 7089) | `MAX_LENGTH` = 7089, the shared abuse bound |
 | `fin_upi_payment_uri` | `PaymentQr\India\UpiPaymentUri` | CLOB (bound 7089) | `MAX_LENGTH` = 7089, the shared abuse bound |
+| `fin_ru_account_number` | `Banking\Ru\AccountNumber` | 20 | `AccountNumber::MAX_LENGTH`, fixed 20 characters (since 1.1.0) |
+| `fin_ru_bik` | `Banking\Ru\Bik` | 9 | `Bik::MAX_LENGTH`, fixed 9 digits (since 1.1.0) |
+
+An individual's account number is bank secrecy and personal data: log `masked()`, and protect the column as your application requires.
 
 Store and compare a payment payload by its full string: the column holds it as the value object does. Values that
 reach the same account through different payloads are different rows; index a key you derive yourself (an IBAN, a Pix
