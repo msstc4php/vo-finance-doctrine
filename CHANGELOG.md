@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1] - 2026-12-01
+
+### Fixed
+
+- The `Odm\TypeRegistrar` docblock named the Symfony configuration key `doctrine_mongodb.odm.types`; DoctrineMongoDBBundle
+  reads the types from the top-level `doctrine_mongodb.types`.
+
 ## [1.0.0] - 2026-11-23
 
 First stable release: from here on a breaking change needs 2.0.

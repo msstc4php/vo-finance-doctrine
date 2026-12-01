@@ -8,7 +8,8 @@ use Doctrine\ODM\MongoDB\Types\Type;
 
 /**
  * Registers every finance value-object type. Call once at bootstrap for bare Doctrine; under Symfony map {@see types()}
- * under `doctrine_mongodb.odm.types` instead. Registration is idempotent, so it is safe in long-running workers.
+ * under the top-level `doctrine_mongodb.types` instead. Registration is idempotent, so it is safe in long-running
+ * workers.
  */
 final class TypeRegistrar
 {
